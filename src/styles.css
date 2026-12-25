@@ -25,7 +25,7 @@ body,
 .mood-screen {
   position: relative;
   min-height: 100vh;
-  padding: 5rem 1.25rem 3rem;
+  padding: 5rem 1.25rem 3.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -149,6 +149,13 @@ body,
 .mood-mine {
   color: #000;
   text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+.mood-none {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 .mood-swatches {

@@ -24,6 +24,8 @@
 
 ## What it is
 
+Every hue is an arrow from the centre of the color circle, and the middle is where the sum of the arrows points: 340° and 40° meet at 10°, not at 190°. When the arrows cancel out (0° and 180°, or 0°, 120° and 240°) there is no middle, and the page turns grey and says so.
+
 A **rootless-computing** peer-to-peer browser app. No backend of its own beyond the self-hosted WebRTC stack listed below. State lives in a Yjs mesh shared by everyone in the same room.
 
 Read the principles → **https://baditaflorin.github.io/rootless-computing/principles.html**

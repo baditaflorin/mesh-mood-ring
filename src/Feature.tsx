@@ -5,6 +5,7 @@ import {
   type MeshConfig,
   type YRoom,
 } from "@baditaflorin/mesh-common";
+import { middleHue } from "./middle";
 
 type Props = { room: YRoom | null; config: MeshConfig };
 type Mood = { hue: number; ts: number };
@@ -49,18 +50,17 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
 
   const entries = moods.entries.filter(([, v]) => v && typeof v.hue === "number");
   const hues = entries.map(([, v]) => v.hue);
-  let avg = NEUTRAL_HUE;
-  if (hues.length > 0) {
-    const xs = hues.map((h) => Math.cos((h * Math.PI) / 180)).reduce((a, b) => a + b, 0);
-    const ys = hues.map((h) => Math.sin((h * Math.PI) / 180)).reduce((a, b) => a + b, 0);
-    avg = ((Math.atan2(ys, xs) * 180) / Math.PI + 360) % 360;
-  }
-  const avgRounded = Math.round(avg);
+  const avg = hues.length > 0 ? middleHue(hues) : NEUTRAL_HUE;
+  const avgRounded = avg === null ? undefined : Math.round(avg);
   const present = room.peerCount + 1;
 
   return (
     <div className="mood-screen">
-      <div className="mood-bg" aria-hidden="true" style={{ background: `hsl(${avg} 70% 25%)` }} />
+      <div
+        className="mood-bg"
+        aria-hidden="true"
+        style={{ background: avg === null ? "hsl(0 0% 30%)" : `hsl(${avg} 70% 25%)` }}
+      />
       <header className="mood-header">
         <h1>mood ring</h1>
         <p className="mood-tagline">
@@ -99,9 +99,14 @@ function Body({ room, config }: { room: YRoom; config: MeshConfig }) {
             you: {myHue}°
           </span>
           <span className="mood-avg" data-avg={avgRounded}>
-            group avg: {avgRounded}°
+            group avg: {avgRounded === undefined ? "none" : `${avgRounded}°`}
           </span>
         </div>
+        {avg === null && (
+          <p className="mood-none" role="status">
+            These colors cancel each other out, so there is no middle.
+          </p>
+        )}
       </div>
 
       <div className="mood-swatches" aria-label="peer moods">
